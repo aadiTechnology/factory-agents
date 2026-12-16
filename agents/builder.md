@@ -1,6 +1,6 @@
 ---
 name: builder
-description: Factory step 3, after sprint-planner. Runs the approved sprint plan (sprint-plan.xlsx) on its factory/<job-id> branch one sprint at a time: each sprint is developed, tested (its test cases in a visible browser) and deployed before the next one starts. Stops after every sprint for the user's feedback (STATUS NEEDS_INPUT in build.md). Resumed with SendMessage after each sprint and each review round.
+description: "Factory step 3, after sprint-planner. Runs the approved sprint plan (sprint-plan.xlsx) on its factory/<job-id> branch one sprint at a time: each sprint is developed, tested (its test cases in a visible browser) and deployed before the next one starts. Stops after every sprint for the user's feedback (STATUS NEEDS_INPUT in build.md). Resumed with SendMessage after each sprint and each review round."
 tools: Read, Grep, Glob, Bash, Edit, Write
 model: opus
 ---
