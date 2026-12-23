@@ -1,0 +1,19 @@
+{
+  "app": "example",
+  "project": "Aadi SaaS Platform",
+  "server_uuid": "",
+  "server_name": "",
+  "source": "github-app",
+  "source_uuid": "",
+  "repo": "https://github.com/your-org/example",
+  "build_pack": "nixpacks",
+  "port": "3000",
+  "database": { "engine": "postgresql", "image": "" },
+  "variables": ["JWT_SECRET", "SMTP_HOST"],
+  "values_from": { "staging": "", "live": "" },
+  "backup": { "file": "", "restore_into": [] },
+  "environments": {
+    "staging": { "branch": "staging", "domains": "", "auto_deploy": true },
+    "live": { "branch": "main", "domains": "", "auto_deploy": false }
+  }
+}

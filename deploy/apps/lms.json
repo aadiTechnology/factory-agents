@@ -1,0 +1,50 @@
+{
+  "app": "lms",
+  "project": "Aadi SaaS Platform",
+  "server_uuid": "ka1xlwsno7uaavbfcvyrjsst",
+  "server_name": "localhost",
+  "source": "github-app",
+  "source_uuid": "absjxjvqkkqc3fjfogntwps2",
+  "repo": "https://github.com/aadiTechnology/LMS-AADI.git",
+  "build_pack": "nixpacks",
+  "port": "5000",
+  "database": {
+    "engine": "postgresql",
+    "image": "postgres:17-alpine"
+  },
+  "variables": [
+    "SESSION_SECRET",
+    "TOGETHER_API_KEYS"
+  ],
+  "values_from": {
+    "staging": "C:\\Users\\HP\\Downloads\\env",
+    "live": ""
+  },
+  "backup": {
+    "file": "C:\\Users\\HP\\Downloads\\my_database.backup",
+    "restore_into": [
+      "staging"
+    ]
+  },
+  "environments": {
+    "staging": {
+      "branch": "main",
+      "domains": "lmsstage.aaditechnology.com",
+      "auto_deploy": true,
+      "test_domain": "https://lms-staging.13.140.58.179.sslip.io"
+    },
+    "live": {
+      "branch": "main",
+      "domains": "lms.aaditechnology.com",
+      "auto_deploy": false,
+      "test_domain": "https://lms-live.13.140.58.179.sslip.io"
+    }
+  },
+  "source_name": "aadi-coolify-github",
+  "build_command": "npm run build",
+  "start_command": "npm start",
+  "install_command": "",
+  "runtime_only_variables": [
+    "NODE_ENV"
+  ]
+}
