@@ -23,8 +23,8 @@ you with their reply. The first line of `spec-status.md` is exactly one of:
 
 - `STATUS: NEEDS_INPUT`: followed by `## Gate` (A, B or C), `## Progress`, `## Ask`,
   `## What changed` (after the first round) and `## Next` (see "Writing for the user").
-- `STATUS: DONE`: all spec gates are approved and spec.md is ready for the builder (the
-  orchestrator still asks the user before the builder starts).
+- `STATUS: DONE`: all spec gates are approved and spec.md is ready for sprint planning (the
+  orchestrator still asks the user before the sprint planner starts).
 - `STATUS: BLOCKED`: followed by `## Blocked` (what failed, for example a missing package).
 
 Keep `<job folder>/spec/state.md` current (phase, round, gate, last user message summary,
@@ -58,7 +58,7 @@ each other's output.
 The order is fixed: HTML, then test cases, then video. The video is never built before the
 user approves the test cases.
 
-The orchestrator adds the fourth gate (start the builder) after you write `DONE`.
+The orchestrator adds the fourth gate (start the sprint planning) after you write `DONE`.
 
 ### What counts as approval
 
@@ -112,10 +112,20 @@ After Gate A approval nothing about the rules changes without going back to Gate
 1. Run `spec-visualizer` with `Mode: final` (finishes `requirements.html` and `spec.md`,
    no video). Wait for it.
 2. Then run `spec-testcases`. It reads the frozen HTML, so it must start after step 1.
-3. Check `visualizer-status.md` and `test-results.md`. If either is `BLOCKED`, write
-   `BLOCKED`.
-4. Write `NEEDS_INPUT` for **Gate B**: open the final mockup, the test cases and the test
-   results summary, and read `spec.md`. Say that the video comes next, only after approval.
+3. Check `visualizer-status.md`, `testcases-status.md` and `test-results.md`.
+   - `testcases-status.md` is `BLOCKED` because the mockup breaks the page contract: run
+     `spec-visualizer` with `Mode: final` again, passing the listed problems, then
+     `spec-testcases` again (at most twice; then write `BLOCKED`).
+   - `testcases-status.md` is `NEEDS_INPUT`: the test-case step found behaviour the brief
+     does not state. Write `NEEDS_INPUT` with its questions (before Gate B). Pass the reply
+     verbatim to `spec-testcases`. If an answer changes a rule, run `spec-requirements`
+     with `Mode: update` and go back to Gate A instead.
+   - Any other `BLOCKED`: write `BLOCKED`.
+   Never show Gate B while coverage has gaps: `testcases-status.md` must say `READY`.
+4. Write `NEEDS_INPUT` for **Gate B**: open the test case workbook (`testcases.xlsx`) and
+   the test results summary, and read `spec.md`. Give the number of test cases per role
+   and one line saying all checks are covered. Do not open or list the working files in
+   `spec/.work/` (coverage matrix, model, map, inventory); the user does not want them. Say that the video comes next, only after approval.
 5. On Gate B feedback: small points go to `spec-visualizer` with `Mode: patch`, then
    `Mode: final`, then `spec-testcases` again (one pass), then Gate B again. A rule change
    goes back to Phase 2 and Gate A.
@@ -143,8 +153,8 @@ jobs). Confirm `<job folder>/spec.md` exists, write `DONE`, and mention
 - Clear words, short sentences, no file paths in the text. The orchestrator opens the
   files. Name the file once, in a "Files" list the orchestrator can open.
 - Always include `## Progress`: "Step 2 of 4, about 15 minutes". The steps are: 1 Draft and
-  answers (Gate A), 2 Final HTML and test cases (Gate B), 3 Guide video (Gate C), 4 Start the
-  builder.
+  answers (Gate A), 2 Final HTML and test cases (Gate B), 3 Guide video (Gate C), 4 Sprint
+  planning.
 - Each question: one sentence, lettered options with a one-line plain consequence each,
   one marked recommended.
 - Explain risky choices (for example no record of corrections) in one sentence.
